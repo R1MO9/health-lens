@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  passwordHash String
+  age          Int?
+  sex          String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  predictions  Prediction[]
+}
+
+// Each row is one checkup submission. Health metrics live directly on the
+// prediction (rather than a separate anonymous "Patient" entity) now that
+// every checkup is tied to a real authenticated User.
+//
+// `module` identifies which disease predictor produced this row — the
+// platform is designed to grow beyond diabetes (see README: "Module 1" of a
+// multi-disease system) without needing a schema rewrite. A future
+// heart-disease module would reuse this same table with module =
+// "heart_disease" and its own metric/JSON shape.
+model Prediction {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+  module String @default("diabetes")
+
+  // Input metrics (diabetes module)
+  age              Int
+  pregnancies      Int
+  glucose          Float
+  bloodPressure    Float
+  skinThickness    Float
+  insulin          Float
+  bmi              Float
+  diabetesPedigree Float
+
+  // Model output
+  riskScore Float
+  riskLevel String
+  factors   Json
+
+  createdAt DateTime @default(now())
+}

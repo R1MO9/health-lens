@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -X POST http://localhost:4010/api/predict -H \"Content-Type: application/json\" -d '{\"name\":\"Test Patient\",\"age\":50,\"pregnancies\":6,\"glucose\":148,\"bloodPressure\":72,\"skinThickness\":35,\"insulin\":0,\"bmi\":33.6,\"diabetesPedigree\":0.627}')",
+      "Bash(curl -s -X POST http://localhost:4010/api/predict -H \"Content-Type: application/json\" -d '{\"age\":200,\"pregnancies\":6,\"glucose\":148,\"bloodPressure\":72,\"skinThickness\":35,\"insulin\":0,\"bmi\":33.6,\"diabetesPedigree\":0.627}')",
+      "Bash(curl -s http://localhost:4010/api/history/cmrafrydq0002ywek2l1zdttx)",
+      "Bash(pkill -f \"tsx watch src/index.ts\")",
+      "Bash(pkill -f \"uvicorn app:app\")",
+      "Bash(curl -s http://localhost:3010/history)",
+      "Bash(curl -s http://localhost:4010/api/history)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(len\\(d['data']\\), 'records'\\)\")",
+      "Bash(pkill -f \"next dev -p 3010\")",
+      "Bash(kill 329485 331182 333843)",
+      "Bash(docker rm *)",
+      "Bash(docker compose *)",
+      "Bash(ML_PORT=8020 BACKEND_PORT=4020 docker compose -f docker-compose.yml -f - up -d)",
+      "Bash(sed -i 's/\"8000:8000\"/\"8020:8000\"/' docker-compose.yml)",
+      "Bash(sed -i 's/\"4000:4000\"/\"4020:4000\"/' docker-compose.yml)",
+      "Bash(curl -s http://localhost:4020/health)",
+      "Bash(curl -s -X POST http://localhost:4020/api/predict -H \"Content-Type: application/json\" -d '{\"name\":\"Docker Test\",\"age\":55,\"pregnancies\":4,\"glucose\":160,\"bloodPressure\":85,\"skinThickness\":30,\"insulin\":90,\"bmi\":31,\"diabetesPedigree\":0.6}')",
+      "Bash(docker volume *)",
+      "Bash(rm -f /home/bishwayan/HealthCare/.env)",
+      "Bash(rm -rf /home/bishwayan/HealthCare/backend/prisma/migrations)",
+      "Bash(docker run *)"
+    ]
+  }
+}

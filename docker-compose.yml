@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-diabetes_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-diabetes_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-diabetes_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-diabetes_user}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Kept as its own service (not imported into Node) because the model was
+  # trained with scikit-learn/XGBoost/SHAP, which have no equivalent Node
+  # runtime; the backend talks to it purely over HTTP.
+  ml-service:
+    build: ./ml-service
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-diabetes_user}:${POSTGRES_PASSWORD:-diabetes_pass}@postgres:5432/${POSTGRES_DB:-diabetes_db}
+      ML_SERVICE_URL: http://ml-service:8000
+      PORT: 4000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+    ports:
+      - "4000:4000"
+
+  # Not containerized by default to keep local frontend dev fast (hot reload,
+  # no rebuilds). Uncomment to run the full stack in Docker end-to-end.
+  # frontend:
+  #   build: ./frontend
+  #   restart: unless-stopped
+  #   depends_on:
+  #     - backend
+  #   environment:
+  #     NEXT_PUBLIC_API_URL: http://localhost:4000
+  #   ports:
+  #     - "3000:3000"
+
+volumes:
+  postgres_data:
