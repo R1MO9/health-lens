@@ -48,16 +48,19 @@ export function streamPredictionReport(res: Response, data: ReportData) {
 
   // Risk score box
   const riskColor = RISK_COLORS[data.prediction.riskLevel] ?? "#1E293B";
-  doc.rect(50, doc.y, 495, 60).fillAndStroke("#F7FAFC", "#E2E8F0");
-  const boxTop = doc.y - 60 + 15;
+  const boxY = doc.y;
+  const boxHeight = 60;
+  doc.rect(50, boxY, 495, boxHeight).fillAndStroke("#F7FAFC", "#E2E8F0");
   doc
     .fillColor(riskColor)
     .fontSize(24)
-    .text(`${Math.round(data.prediction.riskScore * 100)}%`, 65, boxTop, { continued: true })
+    .text(`${Math.round(data.prediction.riskScore * 100)}%`, 65, boxY + 15, { continued: true })
     .fontSize(14)
     .fillColor("#1E293B")
     .text(`   ${data.prediction.riskLevel} Risk`, { continued: false });
-  doc.moveDown(2);
+  doc.x = 50;
+  doc.y = boxY + boxHeight;
+  doc.moveDown();
 
   // Summary
   doc.fontSize(13).fillColor("#1E293B").text("Summary", { underline: false });
@@ -91,6 +94,7 @@ export function streamPredictionReport(res: Response, data: ReportData) {
     doc.fillColor(statusColor).text(factor.hasReferenceRange ? factor.status : "—", cols[3], y, { width: 100 });
     y += 18;
   }
+  doc.x = 50;
   doc.y = y + 10;
 
   // Suggestions

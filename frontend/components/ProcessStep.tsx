@@ -2,7 +2,7 @@ import { LucideIcon } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 import { Card, CardContent } from "@/components/ui/card";
 
-export function StepCard({
+export function ProcessStep({
   icon: Icon,
   step,
   title,
@@ -23,8 +23,8 @@ export function StepCard({
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Icon className="h-6 w-6" />
             </div>
-            <span className="font-display text-sm font-semibold text-muted-foreground">
-              Step {step}
+            <span className="font-mono text-xs font-semibold text-muted-foreground">
+              Step {String(step).padStart(2, "0")}
             </span>
           </div>
           <h3 className="font-display text-lg font-semibold">{title}</h3>

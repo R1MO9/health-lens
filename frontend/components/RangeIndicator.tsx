@@ -13,18 +13,18 @@ const BANDS: Record<string, RangeBand[]> = {
   glucose: [
     { max: 140, label: "Typical range", color: "bg-success" },
     { max: 199, label: "Above typical", color: "bg-warning" },
-    { max: Infinity, label: "Well above typical", color: "bg-destructive" },
+    { max: Infinity, label: "Well above typical", color: "bg-risk" },
   ],
   bmi: [
     { max: 18.5, label: "Below typical", color: "bg-warning" },
     { max: 25, label: "Typical range", color: "bg-success" },
     { max: 30, label: "Above typical", color: "bg-warning" },
-    { max: Infinity, label: "Well above typical", color: "bg-destructive" },
+    { max: Infinity, label: "Well above typical", color: "bg-risk" },
   ],
   bloodPressure: [
     { max: 80, label: "Typical range", color: "bg-success" },
     { max: 90, label: "Above typical", color: "bg-warning" },
-    { max: Infinity, label: "Well above typical", color: "bg-destructive" },
+    { max: Infinity, label: "Well above typical", color: "bg-risk" },
   ],
 };
 

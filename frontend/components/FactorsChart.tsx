@@ -35,7 +35,7 @@ export function FactorsChart({ factors }: { factors: Factor[] }) {
           />
           <Bar dataKey="absImpact" radius={[0, 4, 4, 0]}>
             {data.map((entry, idx) => (
-              <Cell key={idx} fill={entry.impact >= 0 ? "#ef4444" : "#22c55e"} />
+              <Cell key={idx} fill={entry.impact >= 0 ? "#C97F1E" : "#3FA796"} />
             ))}
           </Bar>
         </BarChart>

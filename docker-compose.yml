@@ -11,7 +11,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-diabetes_user}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-diabetes_user} -d ${POSTGRES_DB:-diabetes_db}"]
       interval: 5s
       timeout: 5s
       retries: 10

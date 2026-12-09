@@ -3,7 +3,7 @@ import { FactorBreakdown } from "@/lib/types";
 
 const STATUS_STYLES: Record<FactorBreakdown["status"], string> = {
   typical: "text-success",
-  above: "text-destructive",
+  above: "text-risk",
   below: "text-warning",
 };
 
@@ -29,7 +29,7 @@ export function FactorBreakdownTable({ breakdown }: { breakdown: FactorBreakdown
           {breakdown.map((f) => (
             <tr key={f.feature} className={cn("border-b border-border/60", f.isTopContributor && "bg-secondary/50")}>
               <td className="py-2 pr-4 font-medium">{f.label}</td>
-              <td className="py-2 pr-4">
+              <td className="py-2 pr-4 font-mono">
                 {f.value}
                 {f.unit ? ` ${f.unit}` : ""}
               </td>

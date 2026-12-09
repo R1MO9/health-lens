@@ -4,28 +4,43 @@
 
 @layer base {
   :root {
-    /* Calm, clinical, trustworthy healthcare palette. */
-    --background: 204 45% 98%;
-    --foreground: 217 33% 17%;
+    /* "Clinical Calm" — humanist, off-white, amber-not-red risk states. */
+    --background: 165 29% 97%;
+    --foreground: 194 53% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 217 33% 17%;
-    --primary: 175 77% 26%;
-    --primary-dark: 175 78% 20%;
+    --card-foreground: 194 53% 15%;
+    --primary: 179 80% 27%;
+    --primary-dark: 179 80% 20%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 217 33% 17%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 198 93% 60%;
-    --accent-foreground: 217 33% 17%;
-    --success: 142 71% 45%;
-    --warning: 38 92% 50%;
+    --secondary: 167 27% 94%;
+    --secondary-foreground: 194 53% 15%;
+    --muted: 167 27% 94%;
+    --muted-foreground: 172 12% 40%;
+    --accent: 167 27% 94%;
+    --accent-foreground: 194 53% 15%;
+    --success: 170 45% 45%;
+    --warning: 36 79% 57%;
+    /* Clinical risk severity (per-factor "above typical", high risk level) —
+       kept amber rather than red so a risk reading never reads as an error. */
+    --risk: 34 74% 45%;
+    --risk-foreground: 0 0% 100%;
+    --risk-medium: 36 79% 57%;
+    --risk-medium-foreground: 194 53% 15%;
+    /* True app/form errors (validation, failed requests) stay red — a
+       distinct signal from a clinical risk reading. */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 175 77% 26%;
+    --border: 173 17% 82%;
+    --input: 173 17% 82%;
+    --ring: 179 80% 27%;
     --radius: 1rem;
+
+    /* Dark "engine room" moments — the prediction pipeline, footer. */
+    --ink: 194 55% 9%;
+    --ink-foreground: 165 25% 92%;
+    --ink-card: 194 40% 14%;
+    --ink-border: 194 30% 22%;
+    --glow: 171 65% 58%;
   }
 }
 
@@ -41,7 +56,8 @@
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-space-grotesk), sans-serif;
+    font-family: var(--font-fraunces), serif;
+    font-optical-sizing: auto;
   }
 
   .text-balance {
@@ -80,4 +96,44 @@
 
 .animate-pulse-ring {
   animation: pulse-ring 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes flow-pulse {
+  0% {
+    left: -10%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.animate-flow-pulse {
+  animation: flow-pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes node-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--glow) / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px hsl(var(--glow) / 0);
+  }
+}
+
+.animate-node-glow {
+  animation: node-glow 2.8s ease-in-out infinite;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(hsl(var(--ink-border)) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
